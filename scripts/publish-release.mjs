@@ -19,7 +19,7 @@ import path from 'node:path';
 const OWNER = 'moyansuyu';
 const REPO = 'obsidian-windata-publisher';
 const UPSTREAM = { owner: 'obsidianmd', repo: 'obsidian-releases', branch: 'master' };
-const TAG = 'v0.1.0';
+const TAG = '0.1.0';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
