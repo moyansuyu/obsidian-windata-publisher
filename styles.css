@@ -1,0 +1,774 @@
+/* ===========================================================
+   Windata Publisher
+   视觉跟随 Obsidian 主题，强调色取站点主色（墨绿）
+   =========================================================== */
+
+.windata-modal,
+.windata-settings {
+  --wd-accent: #3e6b53;
+  --wd-accent-soft: rgba(62, 107, 83, 0.1);
+  --wd-paper: var(--background-primary);
+  --wd-paper-2: var(--background-secondary);
+  --wd-line: var(--background-modifier-border);
+  --wd-ink: var(--text-normal);
+  --wd-ink-2: var(--text-muted);
+  --wd-ink-3: var(--text-faint);
+  --wd-gold: #a97c37;
+  --wd-red: #b4513f;
+  --wd-serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", Georgia, serif;
+  --wd-mono: var(--font-monospace, ui-monospace, "SF Mono", Consolas, monospace);
+}
+
+.theme-dark .windata-modal,
+.theme-dark .windata-settings {
+  --wd-accent: #7fae8c;
+  --wd-accent-soft: rgba(127, 174, 140, 0.14);
+  --wd-gold: #d9ac6a;
+  --wd-red: #d97a66;
+}
+
+/* ---------- 弹窗外壳 ---------- */
+.windata-modal-shell {
+  width: 880px;
+  max-width: 94vw;
+}
+
+.windata-modal {
+  padding: 0 !important;
+}
+
+/* ---------- 头部 ---------- */
+.windata-modal .wd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--wd-line);
+}
+
+.windata-modal .wd-head-l {
+  min-width: 0;
+}
+
+.windata-modal .wd-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--wd-ink);
+  letter-spacing: 0.02em;
+}
+
+.windata-modal .wd-sub {
+  font-family: var(--wd-mono);
+  font-size: 10.5px;
+  color: var(--wd-ink-3);
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.windata-modal .wd-head-r {
+  margin-left: auto;
+}
+
+.windata-modal .wd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--wd-mono);
+  font-size: 10.5px;
+  color: var(--wd-accent);
+  background: var(--wd-accent-soft);
+  border: 1px solid var(--wd-line);
+  padding: 4px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.windata-modal .wd-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--wd-accent);
+}
+
+/* ---------- 主体 ---------- */
+.windata-modal .wd-body {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+}
+
+.windata-modal .wd-pane-l {
+  padding: 16px 18px;
+  border-right: 1px solid var(--wd-line);
+  max-height: 540px;
+  overflow-y: auto;
+}
+
+.windata-modal .wd-pane-r {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ---------- 表单 ---------- */
+.windata-modal .wd-f {
+  margin-bottom: 13px;
+}
+
+.windata-modal .wd-label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--wd-ink-3);
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+
+.windata-modal .wd-label .wd-tip {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--wd-ink-3);
+  opacity: 0.75;
+  letter-spacing: 0;
+}
+
+.windata-modal .wd-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--wd-ink);
+  background: var(--wd-paper);
+  border: 1px solid var(--wd-line);
+  border-radius: 4px;
+  padding: 6px 9px;
+  outline: none;
+  box-shadow: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.windata-modal .wd-input:focus {
+  border-color: var(--wd-accent);
+  box-shadow: 0 0 0 2px var(--wd-accent-soft);
+}
+
+.windata-modal .wd-input.wd-mono {
+  font-family: var(--wd-mono);
+  font-size: 12px;
+}
+
+.windata-modal .wd-textarea {
+  resize: vertical;
+  min-height: 46px;
+  line-height: 1.6;
+}
+
+.windata-modal .wd-select {
+  appearance: none;
+  padding-right: 22px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--wd-ink-3) 50%),
+    linear-gradient(135deg, var(--wd-ink-3) 50%, transparent 50%);
+  background-position: calc(100% - 13px) 52%, calc(100% - 9px) 52%;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+}
+
+.windata-modal .wd-row {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.windata-modal .wd-suffix {
+  position: relative;
+}
+
+.windata-modal .wd-suffix .wd-input {
+  padding-right: 34px;
+}
+
+.windata-modal .wd-suffix i {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-family: var(--wd-mono);
+  font-size: 10.5px;
+  color: var(--wd-ink-3);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.windata-modal .wd-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.windata-modal .wd-col .wd-label {
+  margin-top: 0;
+}
+
+/* 路径预览 */
+.windata-modal .wd-pathline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-family: var(--wd-mono);
+  font-size: 10.5px;
+  color: var(--wd-ink-2);
+  background: var(--wd-paper-2);
+  border: 1px solid var(--wd-line);
+  border-radius: 4px;
+  padding: 7px 9px;
+  word-break: break-all;
+  line-height: 1.6;
+}
+
+.windata-modal .wd-pathline b {
+  color: var(--wd-accent);
+  font-weight: 600;
+}
+
+.windata-modal .wd-warn {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  font-size: 11px;
+  line-height: 1.55;
+  border-radius: 4px;
+  padding: 7px 9px;
+  border: 1px solid var(--wd-line);
+  margin-top: 8px;
+}
+
+.windata-modal .wd-warn.is-new {
+  color: var(--wd-accent);
+  background: var(--wd-accent-soft);
+  border-color: var(--wd-line);
+}
+
+.windata-modal .wd-warn.is-exist {
+  color: var(--wd-gold);
+  background: rgba(169, 124, 55, 0.1);
+  border-color: rgba(169, 124, 55, 0.28);
+}
+
+/* ---------- 预览 ---------- */
+.windata-modal .wd-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 18px 0;
+  border-bottom: 1px solid var(--wd-line);
+}
+
+.windata-modal .wd-tab {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--wd-ink-3);
+  padding: 6px 11px 8px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  box-shadow: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.windata-modal .wd-tab:hover {
+  color: var(--wd-ink-2);
+}
+
+.windata-modal .wd-tab.is-on {
+  color: var(--wd-accent);
+  border-bottom-color: var(--wd-accent);
+  font-weight: 600;
+}
+
+.windata-modal .wd-tabs-grow {
+  margin-left: auto;
+  font-family: var(--wd-mono);
+  font-size: 10px;
+  color: var(--wd-ink-3);
+  opacity: 0.7;
+  padding-bottom: 7px;
+}
+
+.windata-modal .wd-viewport {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  max-height: 400px;
+}
+
+.windata-modal .wd-art {
+  border: 1px solid var(--wd-line);
+  border-radius: 4px;
+  padding: 22px 22px 18px;
+  background: var(--wd-paper);
+}
+
+.windata-modal .wd-art-title {
+  font-family: var(--wd-serif);
+  font-size: 20px;
+  line-height: 1.45;
+  margin: 0 0 10px;
+  color: var(--wd-ink);
+  letter-spacing: 0.02em;
+  border: 0;
+  padding: 0;
+}
+
+.windata-modal .wd-art-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--wd-mono);
+  font-size: 11px;
+  color: var(--wd-ink-3);
+  flex-wrap: wrap;
+}
+
+.windata-modal .wd-art-cat {
+  color: var(--wd-gold);
+  border: 1px solid rgba(169, 124, 55, 0.3);
+  background: rgba(169, 124, 55, 0.09);
+  padding: 0 6px;
+  border-radius: 3px;
+}
+
+.windata-modal .wd-art-desc {
+  font-size: 12px;
+  color: var(--wd-ink-2);
+  border-left: 2px solid var(--wd-accent-soft);
+  padding: 1px 0 1px 10px;
+  margin-top: 13px;
+  line-height: 1.75;
+  font-style: italic;
+}
+
+.windata-modal .wd-art-hr {
+  border: 0;
+  border-top: 1px solid var(--wd-line);
+  margin: 16px 0;
+}
+
+.windata-modal .wd-art-body {
+  font-size: 12.5px;
+  color: var(--wd-ink-2);
+  line-height: 1.95;
+  white-space: pre-wrap;
+}
+
+.windata-modal .wd-art-tags {
+  display: flex;
+  gap: 5px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.windata-modal .wd-art-tags span {
+  font-size: 10px;
+  color: var(--wd-ink-3);
+  border: 1px solid var(--wd-line);
+  padding: 1px 7px;
+  border-radius: 3px;
+}
+
+.windata-modal .wd-code {
+  font-family: var(--wd-mono);
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--wd-ink-2);
+  background: var(--wd-paper-2);
+  border: 1px solid var(--wd-line);
+  border-radius: 4px;
+  padding: 13px 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- 结果 ---------- */
+.windata-modal .wd-result {
+  display: none;
+  margin: 0 18px 12px;
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  border: 1px solid var(--wd-line);
+}
+
+.windata-modal .wd-result.is-show {
+  display: block;
+}
+
+.windata-modal .wd-result.is-ok {
+  background: var(--wd-accent-soft);
+  color: var(--wd-accent);
+  border-color: rgba(62, 107, 83, 0.3);
+}
+
+.windata-modal .wd-result.is-err {
+  background: rgba(180, 81, 63, 0.1);
+  color: var(--wd-red);
+  border-color: rgba(180, 81, 63, 0.3);
+}
+
+.windata-modal .wd-result-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.windata-modal .wd-result-icon {
+  display: inline-flex;
+}
+
+.windata-modal .wd-result-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.windata-modal .wd-result-meta {
+  font-family: var(--wd-mono);
+  font-size: 10.5px;
+  margin-top: 5px;
+  opacity: 0.9;
+}
+
+.windata-modal .wd-result-warn {
+  margin-top: 6px;
+  color: var(--wd-gold);
+}
+
+.windata-modal .wd-result-links {
+  margin-top: 6px;
+}
+
+.windata-modal .wd-result-links a {
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ---------- 底栏 ---------- */
+.windata-modal .wd-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-top: 1px solid var(--wd-line);
+  background: var(--wd-paper-2);
+}
+
+.windata-modal .wd-foot-msg {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--wd-mono);
+  font-size: 10.5px;
+  color: var(--wd-ink-3);
+  min-width: 0;
+}
+
+.windata-modal .wd-foot-msg input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--wd-mono);
+  font-size: 10.5px;
+  color: var(--wd-ink-2);
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.windata-modal .wd-btn {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 7px 18px;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition: background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.windata-modal .wd-btn-main {
+  background: var(--wd-accent);
+  color: #fff;
+}
+
+.theme-dark .windata-modal .wd-btn-main {
+  color: #14201a;
+}
+
+.windata-modal .wd-btn-main:hover {
+  filter: brightness(1.08);
+}
+
+.windata-modal .wd-btn-main:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.windata-modal .wd-btn-sub {
+  background: var(--wd-paper);
+  border-color: var(--wd-line);
+  color: var(--wd-ink-2);
+  padding: 7px 13px;
+}
+
+.windata-modal .wd-btn-sub:hover {
+  border-color: var(--wd-ink-3);
+  color: var(--wd-ink);
+}
+
+/* ---------- 进度 ---------- */
+.windata-modal .wd-steps {
+  display: flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-top: 1px solid var(--wd-line);
+  overflow: hidden;
+}
+
+.windata-modal .wd-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.windata-modal .wd-step-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--wd-paper-2);
+  border: 1px solid var(--wd-line);
+  color: var(--wd-ink-3);
+  font-size: 8.5px;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s;
+  flex: none;
+}
+
+.windata-modal .wd-step-label {
+  font-size: 10px;
+  color: var(--wd-ink-3);
+  font-family: var(--wd-mono);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.windata-modal .wd-step.is-on .wd-step-dot {
+  background: var(--wd-accent);
+  border-color: var(--wd-accent);
+  color: #fff;
+}
+
+.theme-dark .windata-modal .wd-step.is-on .wd-step-dot {
+  color: #14201a;
+}
+
+.windata-modal .wd-step.is-on .wd-step-label {
+  color: var(--wd-accent);
+  font-weight: 600;
+}
+
+.windata-modal .wd-step.is-done .wd-step-dot {
+  background: var(--wd-accent-soft);
+  border-color: var(--wd-accent);
+  color: var(--wd-accent);
+}
+
+.windata-modal .wd-step-line {
+  flex: 1;
+  height: 1px;
+  background: var(--wd-line);
+  margin: 0 7px;
+  min-width: 8px;
+}
+
+.windata-modal .wd-foot-note {
+  font-size: 10px;
+  color: var(--wd-ink-3);
+  opacity: 0.8;
+  padding: 0 18px 10px;
+  line-height: 1.6;
+}
+
+/* ---------- 设置页 ---------- */
+.windata-settings .windata-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: -4px 0 12px;
+  line-height: 1.7;
+}
+
+.windata-settings .windata-token-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-left: 2px solid #3e6b53;
+  border-radius: 4px;
+  padding: 9px 11px;
+  margin: 4px 0 14px;
+  line-height: 1.7;
+}
+
+.windata-settings .windata-token-input {
+  width: 340px;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+}
+
+.windata-settings .windata-verify-slot {
+  margin: 6px 0 18px;
+}
+
+.windata-settings .windata-verify {
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  padding: 12px 14px;
+}
+
+.windata-settings .windata-verify.is-ok {
+  background: rgba(62, 107, 83, 0.08);
+  border-color: rgba(62, 107, 83, 0.3);
+}
+
+.windata-settings .windata-verify.is-fail {
+  background: rgba(180, 81, 63, 0.07);
+  border-color: rgba(180, 81, 63, 0.28);
+}
+
+.windata-settings .windata-verify-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.windata-settings .windata-verify.is-ok .windata-verify-head {
+  color: #3e6b53;
+}
+
+.windata-settings .windata-verify.is-fail .windata-verify-head {
+  color: #b4513f;
+}
+
+.windata-settings .windata-verify-user {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.windata-settings .windata-verify-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-monospace);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+.windata-settings .windata-verify-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.windata-settings .windata-checks {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.windata-settings .windata-check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.windata-settings .windata-check-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex: none;
+  background: var(--text-faint);
+}
+
+.windata-settings .windata-check.is-ok .windata-check-dot {
+  background: #3e6b53;
+}
+
+.windata-settings .windata-check.is-warn .windata-check-dot {
+  background: #a97c37;
+}
+
+.windata-settings .windata-check.is-fail .windata-check-dot {
+  background: #b4513f;
+}
+
+.windata-settings .windata-check-label {
+  font-size: 12px;
+  color: var(--text-normal);
+  font-weight: 500;
+}
+
+.windata-settings .windata-check-detail {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-family: var(--font-monospace);
+  word-break: break-word;
+}
+
+.windata-settings .windata-footnote {
+  font-size: 10.5px;
+  color: var(--text-faint);
+  margin-top: 22px;
+  text-align: center;
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 760px) {
+  .windata-modal .wd-body {
+    grid-template-columns: 1fr;
+  }
+
+  .windata-modal .wd-pane-l {
+    border-right: 0;
+    border-bottom: 1px solid var(--wd-line);
+    max-height: none;
+  }
+
+  .windata-modal .wd-viewport {
+    max-height: 320px;
+  }
+
+  .windata-modal .wd-steps {
+    flex-wrap: wrap;
+    gap: 7px 0;
+  }
+
+  .windata-modal .wd-step-line {
+    display: none;
+  }
+}

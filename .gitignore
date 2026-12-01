@@ -1,0 +1,4 @@
+node_modules/
+test/publisher.cjs
+*.map
+data.json

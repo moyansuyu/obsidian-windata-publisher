@@ -1,0 +1,10 @@
+{
+  "id": "windata-publisher",
+  "name": "Windata Publisher",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Publish notes to a VitePress docs site on GitHub. Pick a section, upload images, verify your token, and commit markdown straight into the repo's docs folder.",
+  "author": "moyansuyu",
+  "authorUrl": "https://github.com/moyansuyu",
+  "isDesktopOnly": false
+}
