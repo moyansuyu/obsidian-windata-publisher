@@ -1,12 +1,14 @@
 {
   "name": "obsidian-windata-publisher",
   "version": "0.1.0",
-  "description": "Obsidian plugin: push notes to the Windata docs site (VitePress) via GitHub.",
+  "description": "Obsidian plugin: publish notes to a VitePress docs site on GitHub.",
   "main": "main.js",
   "scripts": {
     "build": "node esbuild.config.mjs production",
     "dev": "node esbuild.config.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node test/smoke.mjs",
+    "release:github": "node scripts/publish-release.mjs"
   },
   "keywords": ["obsidian", "vitepress", "github", "publish"],
   "author": "moyansuyu",
